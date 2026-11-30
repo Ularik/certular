@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.admin import TabularInline
 
 from .models import News, NewsGalleryItem, Notification, NotificationNpa
-from django.utils.safestring import mark_safe
+from django.utils.html import format_html
 from parler.admin import TranslatableAdmin
 
 
@@ -33,8 +33,13 @@ class NewsAdmin(TranslatableAdmin):
     )
     readonly_fields = ('get_image', 'created_at')
 
+    class Media:
+        js = ('js/admin_cover_preview.js',)
+
     def get_image(self, obj):
-        return mark_safe(f'<img src={obj.cover.url} width=200 height=150>')
+        if not obj or not obj.cover:
+            return '—'
+        return format_html('<img src="{}" width="200" height="150">', obj.cover.url)
 
     get_image.short_description = 'Изображение Обложки'
 

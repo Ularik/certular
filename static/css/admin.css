@@ -1,22 +1,16 @@
-/*input[type=file] {*/
-/*    */
-/*}*/
+/* Стилизуем родную кнопку выбора файла, а не прячем её: раньше кнопка скрывалась
+   (visibility: hidden), а вместо неё рисовался ::before, который не все браузеры
+   показывают на <input>, из-за чего выбрать файл (например, обложку) было нельзя. */
+input[type=file] {
+    cursor: pointer;
+}
 
-input[type=file]::-webkit-file-upload-button {
-    visibility: hidden;
-  }
-
-input[type=file]::before {
-    width: 120px;
-    content: 'Выбрать файл';
-    display: inline-block;
+input[type=file]::file-selector-button {
+    margin-right: 10px;
     background: var(--button-bg);
     border: 1px solid #999;
     border-radius: 3px;
     padding: 6px 8px;
-    outline: none;
-    white-space: nowrap;
-    -webkit-user-select: none;
     cursor: pointer;
     font-weight: 300;
     color: #fff;
@@ -24,12 +18,18 @@ input[type=file]::before {
     font-family: Helvetica, "sans-serif";
 }
 
-input[type=file]:hover::before {
-border-color: black;
+input[type=file]:hover::file-selector-button {
+    border-color: black;
+    background: var(--button-hover-bg);
 }
 
-input[type=file]:active::before {
-background: -webkit-linear-gradient(top, #e3e3e3, #f9f9f9);
+.cover-preview {
+    display: block;
+    margin-top: 8px;
+    max-width: 300px;
+    max-height: 200px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
 }
 
 #button5585 {

@@ -187,6 +187,11 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, '..', 'static'),
 ]
 
+# Лимит на не-файловую часть POST (по умолчанию Django 2.5 МБ). Текст TinyMCE
+# с вставленными картинками (base64) легко его превышает -> 400 RequestDataTooBig.
+# Файлы сюда не входят; общий лимит запроса задаёт nginx (client_max_body_size 100M).
+DATA_UPLOAD_MAX_MEMORY_SIZE = 50 * 1024 * 1024
+
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, '..', 'media')
 
