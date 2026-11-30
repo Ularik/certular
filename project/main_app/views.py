@@ -24,7 +24,7 @@ class MainIndex(TemplateView):
         about = About.objects.first()
         center_tasks = CenterTasks.objects.all()
         cyber_security = CyberSecurity.objects.all()
-        news = News.objects.all()[:3]
+        news = News.objects.order_by('-created_at')[:3]
         cooperations = Cooperation.objects.all()
         cooperations_to_five = cooperations[:5]
         if SeoPages.objects.filter(page_name='home_page').exists():

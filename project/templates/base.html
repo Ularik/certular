@@ -1158,7 +1158,7 @@
                     <p class="footer-address-title">{% trans 'Адрес' %}:</p>
                     <p class="footer-address-text">
                          {% get_contacts as contact %}
-                         {{ contact.address }}
+                         {{ contact.address|default_if_none:'' }}
                     </p>
                 </div>
 
@@ -1167,9 +1167,11 @@
 <!--                    <a href="tel:996312 000001" class="footer-phone">-->
 <!--                        {% trans 'тел' %}: {{ contact.phone }}-->
 <!--                    </a>-->
-                    <a href="mailto:Cert@cert.gov.kg" target="_blank" class="footer-email">
+                    {% if contact.email %}
+                    <a href="mailto:{{ contact.email }}" target="_blank" class="footer-email">
                         {% trans 'email' %}: {{ contact.email }}
                     </a>
+                    {% endif %}
                 </div>
 
             </div>

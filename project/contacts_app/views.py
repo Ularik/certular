@@ -17,7 +17,7 @@ class ContactsDetailView(TemplateView):
             contacts_page = SeoPages.objects.get(page_name='contacts')
         lang = self.request.GET.get('lang')
         form = AddAppealForm()
-        if lang:
+        if lang and contact:
             contact.language(lang).all()
         context['contact'] = contact
         context['contacts_page'] = contacts_page

@@ -31,17 +31,21 @@
                 <div class="contacts__name-block">
                     <h3 class="contacts__name-subtitle">{% trans 'Адрес' %}:</h3>
                     <p class="contacts__name-subtitle-text">
-                        {{ contact.address }}
+                        {{ contact.address|default_if_none:'' }}
                     </p>
                 </div>
                 <div class="contacts__name-block">
                     <h3 class="contacts__name-subtitle">{% trans 'Контакты' %}:</h3>
+                    {% if contact.phone %}
                     <p class="contacts__name-subtitle-text contacts__name-subtitle-text-phone">
                         тел: {{ contact.phone }}
                     </p>
+                    {% endif %}
+                    {% if contact.email %}
                     <p class="contacts__name-subtitle-text contacts__name-subtitle-email">
                         email: {{ contact.email }}
                     </p>
+                    {% endif %}
                 </div>
             </div>
             <div class="contacts__form-wrapper">
