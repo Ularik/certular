@@ -13,6 +13,4 @@ redis
 six
 environs
 requests
-
-
-
+openpyxl
