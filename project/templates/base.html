@@ -1222,9 +1222,6 @@
                         <label for="name" class="form-label main-label">{% trans 'ФИО' %}*</label>
                         <input type="text" class="form-control" id="name"
                                placeholder="{% trans 'Фамилия Имя Отчество' %}" name="full_name"
-                                {% if request.user.is_authenticated %}
-                               value="{{ request.user.last_name }} {{ request.user.first_name }}{% if request.user.patronymic %} {{ request.user.patronymic }}{% endif %}" disabled
-                                {% endif %}
                         >
                     </div>
 
